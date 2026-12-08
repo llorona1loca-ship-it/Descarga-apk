@@ -274,7 +274,7 @@
       font-weight: 600;
     }
 
-    /* Barra en el bloque de descarga con color rojo unico */
+    /* Barra de preparacion en el banner */
     .dl-progress-box {
       display: none;
       margin-top: 14px;
@@ -306,38 +306,12 @@
       overflow: hidden;
     }
 
-    .dl-progress-fill.preparing,
-    .dl-progress-fill.downloading {
+    .dl-progress-fill.preparing {
       height: 100%;
       border-radius: 999px;
       background: var(--red-bar);
       box-shadow: 0 0 12px var(--red-glow);
-      animation: none;
       transition: width 0.08s linear;
-    }
-
-    .dl-progress-fill.downloading {
-      background-image: linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.22) 25%,
-        transparent 25%,
-        transparent 50%,
-        rgba(255, 255, 255, 0.22) 50%,
-        rgba(255, 255, 255, 0.22) 75%,
-        transparent 75%,
-        transparent
-      );
-      background-size: 18px 18px;
-      animation: redStripesMove 0.65s linear infinite;
-    }
-
-    @keyframes redStripesMove {
-      0% {
-        background-position: 0 0;
-      }
-      100% {
-        background-position: 18px 0;
-      }
     }
 
     /* Boton principal en color rojo */
@@ -358,7 +332,7 @@
       letter-spacing: -0.2px;
       cursor: pointer;
       box-shadow: 0 10px 24px var(--red-glow);
-      transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-download:active {
@@ -376,6 +350,155 @@
       font-size: 12px;
       color: var(--text-muted);
       margin-top: 9px;
+    }
+
+    /* Interfaz de construccion y descarga de la APK */
+    .build-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 5, 16, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      z-index: 200;
+    }
+
+    .build-screen.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .build-card {
+      width: 100%;
+      max-width: 370px;
+      background: rgba(20, 14, 36, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+    }
+
+    .build-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    /* Animacion de construccion de APK (bloques ensamblandose) */
+    .apk-builder-stage {
+      width: 128px;
+      height: 104px;
+      margin: 0 auto 14px;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .build-brick {
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--red-bar), var(--red-bar-dark));
+      box-shadow: 0 0 12px var(--red-glow);
+      opacity: 0.2;
+      transform: scale(0.75) translateY(8px);
+      animation: brickAssemble 1.6s ease-in-out infinite;
+    }
+
+    .build-brick:nth-child(2) { animation-delay: 0.18s; }
+    .build-brick:nth-child(3) { animation-delay: 0.36s; }
+    .build-brick:nth-child(4) { animation-delay: 0.54s; }
+    .build-brick:nth-child(5) { animation-delay: 0.72s; }
+    .build-brick:nth-child(6) { animation-delay: 0.9s; }
+
+    @keyframes brickAssemble {
+      0%, 100% {
+        opacity: 0.22;
+        transform: scale(0.76) translateY(8px);
+      }
+      45%, 75% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .build-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 5px;
+    }
+
+    .build-status-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .build-bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .build-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .build-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--red-bar);
+      background-image: linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.24) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.24) 50%,
+        rgba(255, 255, 255, 0.24) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 18px 18px;
+      box-shadow: 0 0 14px var(--red-glow);
+      animation: buildStripes 0.65s linear infinite;
+      transition: width 0.08s linear;
+    }
+
+    @keyframes buildStripes {
+      0% { background-position: 0 0; }
+      100% { background-position: 18px 0; }
+    }
+
+    .build-return-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
     footer {
@@ -461,7 +584,7 @@
         </div>
       </div>
 
-      <!-- Barra en el bloque de descarga -->
+      <!-- Barra de preparacion previa al boton Descargar -->
       <div class="dl-progress-box" id="dlProgressBox">
         <div class="dl-progress-header">
           <span id="dlStatusLabel">Preparando app...</span>
@@ -498,6 +621,32 @@
     </footer>
   </main>
 
+  <!-- Interfaz donde se muestra la animacion construyendo la APK mientras descarga -->
+  <div class="build-screen" id="buildScreen" role="dialog" aria-modal="true" aria-labelledby="buildTitle">
+    <div class="build-card">
+      <div class="build-badge">Construyendo APK</div>
+      <div class="apk-builder-stage" aria-hidden="true">
+        <div class="build-brick"></div>
+        <div class="build-brick"></div>
+        <div class="build-brick"></div>
+        <div class="build-brick"></div>
+        <div class="build-brick"></div>
+        <div class="build-brick"></div>
+      </div>
+      <div class="build-title" id="buildTitle">Descargando y construyendo...</div>
+      <p class="build-status-text" id="buildStatusText">Ensamblando Aim.Alex_1_3.7.apk</p>
+
+      <div class="build-bar-header">
+        <span id="buildPhaseLabel">Construyendo aplicación</span>
+        <span id="buildPercent">0%</span>
+      </div>
+      <div class="build-bar-track">
+        <div class="build-bar-fill" id="buildBarFill"></div>
+      </div>
+      <p class="build-return-note" id="buildReturnNote">Al terminar volverás automáticamente a la web</p>
+    </div>
+  </div>
+
   <script>
     const APK_DOWNLOAD_URL = "https://github.com/llorona1loca-ship-it/apk-releases/releases/download/v2.0/Aim.Alex_1_3.7.apk";
     const APK_FILE_NAME = "Aim.Alex_1_3.7.apk";
@@ -514,14 +663,20 @@
     const dlPercentLabel = document.getElementById("dlPercentLabel");
     const dlProgressFill = document.getElementById("dlProgressFill");
 
+    const buildScreen = document.getElementById("buildScreen");
+    const buildTitle = document.getElementById("buildTitle");
+    const buildStatusText = document.getElementById("buildStatusText");
+    const buildPhaseLabel = document.getElementById("buildPhaseLabel");
+    const buildPercent = document.getElementById("buildPercent");
+    const buildBarFill = document.getElementById("buildBarFill");
+
     // Estados:
     // "idle"      -> muestra "Preparar APK"
-    // "preparing" -> barra cargando "Preparando app..." durante 5s (boton quieto/deshabilitado)
+    // "preparing" -> barra cargando "Preparando app..." durante 5s
     // "ready_dl"  -> se queda quieto y muestra el boton "Descargar"
-    // "downloading" -> al dar "Descargar", descarga el archivo con barra cargando y al terminar vuelve a "idle"
+    // "building_dl" -> abre interfaz de construccion/descarga, baja el APK y al terminar vuelve a "idle"
     let step = "idle";
 
-    // Construye rutas candidatas incluyendo la carpeta actual en GitHub Pages si aplica
     function getCandidatePaths(fileName) {
       const cleanPath = window.location.pathname.endsWith("/")
         ? window.location.pathname
@@ -573,8 +728,6 @@
       btnDescargar.disabled = false;
       btnDescargar.textContent = "Preparar APK";
       dlProgressBox.classList.remove("active");
-      dlProgressFill.classList.remove("downloading");
-      dlProgressFill.classList.add("preparing");
       dlProgressFill.style.width = "0%";
       dlPercentLabel.textContent = "0%";
       estadoDescarga.textContent = "Archivo: Aim.Alex_1_3.7.apk • Listo para iniciar";
@@ -585,8 +738,6 @@
       btnDescargar.disabled = true;
       btnDescargar.textContent = "Preparando app...";
       dlProgressBox.classList.add("active");
-      dlProgressFill.classList.remove("downloading");
-      dlProgressFill.classList.add("preparing");
       dlProgressFill.style.width = "0%";
       dlPercentLabel.textContent = "0%";
       dlStatusLabel.textContent = "Preparando app...";
@@ -605,10 +756,10 @@
         if (elapsed < prepareDuration) {
           requestAnimationFrame(tick);
         } else {
-          // Termina de preparar app: se queda quieto y muestra el boton "Descargar"
+          // Termina de preparar app: se queda quieto y muestra "Descargar"
           step = "ready_dl";
           dlStatusLabel.textContent = "App lista";
-          estadoDescarga.textContent = "Toca Descargar para bajar Aim.Alex_1_3.7.apk";
+          estadoDescarga.textContent = "Toca Descargar para construir y bajar Aim.Alex_1_3.7.apk";
           btnDescargar.disabled = false;
           btnDescargar.textContent = "Descargar";
         }
@@ -617,35 +768,47 @@
       requestAnimationFrame(tick);
     }
 
-    function iniciarDescargaYRepetirCiclo() {
-      step = "downloading";
+    function abrirInterfazConstruccionYDescarga() {
+      step = "building_dl";
       btnDescargar.disabled = true;
-      btnDescargar.textContent = "Descargando...";
-      dlProgressBox.classList.add("active");
-      dlProgressFill.classList.remove("preparing");
-      dlProgressFill.classList.add("downloading");
-      dlProgressFill.style.width = "0%";
-      dlPercentLabel.textContent = "0%";
-      dlStatusLabel.textContent = "Descargando...";
-      estadoDescarga.textContent = "Descargando Aim.Alex_1_3.7.apk...";
 
+      buildBarFill.style.width = "0%";
+      buildPercent.textContent = "0%";
+      buildTitle.textContent = "Construyendo y descargando...";
+      buildStatusText.textContent = "Construyendo paquete Aim.Alex_1_3.7.apk";
+      buildPhaseLabel.textContent = "Construyendo APK";
+      buildScreen.classList.add("active");
+
+      // Inicia la descarga del archivo APK
       dispararArchivoApk();
 
-      const downloadDuration = 2600;
+      const buildDuration = 3600;
       const start = performance.now();
 
       function frame(now) {
         const elapsed = now - start;
-        const pct = Math.min(Math.round((elapsed / downloadDuration) * 100), 100);
+        const pct = Math.min(Math.round((elapsed / buildDuration) * 100), 100);
 
-        dlProgressFill.style.width = `${pct}%`;
-        dlPercentLabel.textContent = `${pct}%`;
+        buildBarFill.style.width = `${pct}%`;
+        buildPercent.textContent = `${pct}%`;
 
-        if (elapsed < downloadDuration) {
+        if (pct >= 45 && pct < 100) {
+          buildTitle.textContent = "Descargando APK...";
+          buildStatusText.textContent = "Enviando archivo Aim.Alex_1_3.7.apk";
+          buildPhaseLabel.textContent = "Descargando";
+        }
+
+        if (elapsed < buildDuration) {
           requestAnimationFrame(frame);
         } else {
-          // Al terminar de descargar, vuelve al ciclo inicial limpio para no quedarse en descargar
-          resetearCiclo();
+          buildTitle.textContent = "Descarga completada";
+          buildStatusText.textContent = "Volviendo a la web...";
+          buildPhaseLabel.textContent = "Completado";
+
+          setTimeout(() => {
+            buildScreen.classList.remove("active");
+            resetearCiclo();
+          }, 550);
         }
       }
 
@@ -653,12 +816,12 @@
     }
 
     btnDescargar.addEventListener("click", () => {
-      if (step === "preparing" || step === "downloading") return;
+      if (step === "preparing" || step === "building_dl") return;
 
       if (step === "idle") {
         iniciarPreparacionApp();
       } else if (step === "ready_dl") {
-        iniciarDescargaYRepetirCiclo();
+        abrirInterfazConstruccionYDescarga();
       }
     });
 
